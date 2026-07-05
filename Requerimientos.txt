@@ -1,0 +1,25 @@
+Paleta de colores:
+"Nocturnal Amber":
+Obsidiana #080809 — fondo principal
+Táctico #1C1C1E — fondo secundario / tarjetas
+Ámbar #FFB800 — color de acento (botones, íconos, detalles)
+Blanco frío #F2F2F7 — texto principal
+Blanco/60 rgba(242,242,247,0.6) — texto secundario
+
+
+orientado a casas particulares, comercios y empresas
+no solo venta también servicios
+
+SECCIONES
+
+1.(lo primero que se ve)Centro de comando: titulo + mensaje ("Alert Seguridad, camáras y alarmas para todos nos adaptamos a tu presupuesto" "todos nuestros servicios e instalaciones no cobran abono mensual"), métricas(tantos años de exp, étc), scroll a: mini catálogo (es de la instalación con su precio a un cableado de 14m en kist de 4 cámaras), también con su precio sin instalación, contacto
+
+2.Catálogo Servicios: instalación de kit, cableado, reparaciones, configuraciones, soluciones, servicio técnico, asesoramiento 
+
+3.Diseño de perímetro de protección: análisis de IA a foto de interior, exterior, étc
+
+4.Agendar Instalación: lleva a mensaje a wspp
+
+5.Feedback de la gente: estrellas y comentarios
+
+mensajes a la gente "nosotros nos ocupamos de que las camaras sean originales y de la mejor calidad sin importar su apariencia extrerior porque las cámaras por fuera son todas iguales pero por dentro la cosa cambia"
