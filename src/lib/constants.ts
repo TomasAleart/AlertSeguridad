@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "5491100000000"; // Reemplazar con número real
+export const WHATSAPP_NUMBER = "3416281829"; // Reemplazar con número real
 
 export const buildWhatsAppUrl = (message: string): string => {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -6,6 +6,7 @@ export const buildWhatsAppUrl = (message: string): string => {
 
 export const NAV_LINKS = [
   { label: "Inicio", href: "#hero" },
+  { label: "Catálogo", href: "#catalog" },
   { label: "Servicios", href: "#services" },
   { label: "Análisis IA", href: "#ia-simulator" },
   { label: "Agendar", href: "#schedule" },
@@ -26,7 +27,7 @@ export type Kit = {
   resolution: string;
   features: string[];
   priceWithInstall: number;
-  priceWithoutInstall: number;
+  priceWithoutInstall: number | string;
   image: string;
   popular?: boolean;
 };
@@ -34,34 +35,114 @@ export type Kit = {
 export const KITS: Kit[] = [
   {
     id: "kit-4-domo",
-    name: "Kit Domo 4K",
+    name: "Kit 4 Cámaras Genérico", // Nombre directo
     cameras: 4,
-    resolution: "4K Ultra HD",
-    features: ["Cableado de 14m", "Grabación 24/7", "App móvil", "Garantía 1 año"],
-    priceWithInstall: 389000,
-    priceWithoutInstall: 295000,
-    image: "https://images.pexels.com/photos/3197606/pexels-photo-3197606.jpeg?auto=compress&cs=tinysrgb&w=800",
+    resolution: "HD Excelente Calidad", // Definición
+    features: [
+      "Aptas Interior/Exterior",
+      "Disco para grabar de regalo",
+      "Hasta 14m cable por cámara",
+      "Monitoreo en Celular/TV/Monitor",
+      "Grabación continua 24hs",
+      "Metro adicional aparte"
+    ],
+    priceWithInstall: 340000, // Tu precio con instalación
+    priceWithoutInstall: "consultar", // Precio estimado base (o el que quieras poner para consultar)
+    image: "imagenes/kit4.jpg",
     popular: true,
   },
   {
     id: "kit-2-bullet",
-    name: "Kit Bullet HD",
-    cameras: 2,
-    resolution: "1080p Full HD",
-    features: ["Cableado de 10m", "Visión nocturna", "App móvil", "Garantía 6 meses"],
-    priceWithInstall: 219000,
-    priceWithoutInstall: 165000,
-    image: "https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg?auto=compress&cs=tinysrgb&w=800",
+    name: "Kit 4 Cámaras lente Gran Angular",
+    cameras: 4,
+    resolution: "super hd",
+    features: ["Aptas Interior/Exterior",
+      "Primeras marcas: Hikvision, Dahua",
+      "Disco para grabar de regalo",
+      "Hasta 14m cable por cámara",
+      "Monitoreo en Celular/TV/Monitor",
+      "Grabación continua 24hs",
+      "Metro adicional aparte"],
+    priceWithInstall: 550000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/LenteAngular.png",
   },
   {
     id: "kit-8-mixto",
-    name: "Kit Mixto Pro",
-    cameras: 8,
-    resolution: "4K + 1080p",
-    features: ["Cableado de 20m", "Domo + Bullet", "Grabación 24/7", "Garantía 2 años"],
-    priceWithInstall: 749000,
-    priceWithoutInstall: 599000,
-    image: "https://images.pexels.com/photos/259924/pexels-photo-259924.jpeg?auto=compress&cs=tinysrgb&w=800",
+    name: "Cámara WiFi interior",
+    cameras: 1,
+    resolution: "full hd",
+    features: ["inalámbrica",
+      "con sonido y movimiento",
+      "primeras marcas",
+      "alertas de movimiento al celular",
+      "detección de forma humana",
+      "grabación las 24hs",
+      "instalación incluida"],
+    priceWithInstall: 125000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/WiFiInterior.jpeg",
+  },
+  {
+    id: "kit-8-mixto",
+    name: "Cámara WiFi exterior",
+    cameras: 1,
+    resolution: "full hd",
+    features: ["inalámbrica",
+      "con sonido y movimiento",
+      "primeras marcas",
+      "alertas de movimiento al celular",
+      "detección de forma humana",
+      "grabación las 24hs",
+      "instalación incluida"],
+    priceWithInstall: 175000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/WiFiExterior.jpeg",
+  },
+  {
+    id: "kit-2-domo-pro",
+    name: "Camáras Solares Wifi/4G",
+    cameras: 2,
+    resolution: "2K Quad HD",
+    features: ["Cámaras autónomas aptas exterior",
+      "ideales para donde no hay electricidad",
+      "ideales para donde no hay internet",
+       "movimiento sonido",
+       "grabación 24hs",
+       "alertas al celular"],
+    priceWithInstall: 260000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/Solares.jpeg",
+  },
+  {
+    id: "kit-4-bullet-pro",
+    name: "Kit Exterior Total",
+    cameras: 4,
+    resolution: "2K Quad HD",
+    features: ["Carbón anti-vándalo", "Disuasión activa", "App móvil 24/7", "Garantía 1 año"],
+    priceWithInstall: 410000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/LenteAngular.png",
+  },
+  {
+    id: "kit-6-mixto-max",
+    name: "Kit Comercio Plus",
+    cameras: 6,
+    resolution: "4K Ultra HD",
+    features: ["Monitoreo multi-sala", "Grabación extendida", "Alertas push", "Garantía 2 años"],
+    priceWithInstall: 580000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/LenteAngular.png",
+  },
+  {
+    id: "kit-16-empresa",
+    name: "Kit Corporativo X",
+    cameras: 16,
+    resolution: "4K Profesional",
+    features: ["NVR Industrial", "Respaldo en nube", "Análisis perimetral", "Garantía 3 años"],
+    priceWithInstall: 1290000,
+    priceWithoutInstall: "consultar",
+    image: "imagenes/LenteAngular.png",
   },
 ];
 

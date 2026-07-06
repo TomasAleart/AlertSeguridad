@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Catalog from "./components/Catalog";
 import Services from "./components/Services";
 import IASimulator from "./components/IASimulator";
 import ScheduleCTA from "./components/ScheduleCTA";
@@ -12,6 +13,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <Catalog />
         <Services />
         <IASimulator />
         <ScheduleCTA />
