@@ -93,7 +93,7 @@ export default function Footer({ darkMode }: ServicesProps) {
                 <Phone className={`w-4 h-4 transition-colors duration-300 ${
                   darkMode ? "text-amber" : "text-[#0D3B8E]"
                 }`} />
-                +54 9 11 0000-0000
+                3413949024
               </li>
               <li className="flex items-center gap-2">
                 <Mail className={`w-4 h-4 transition-colors duration-300 ${

@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "3416281829"; // Reemplazar con número real
+export const WHATSAPP_NUMBER = "3416281829"; 
 
 export const buildWhatsAppUrl = (message: string): string => {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
