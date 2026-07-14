@@ -8,7 +8,6 @@ export const NAV_LINKS = [
   { label: "Inicio", href: "#hero" },
   { label: "Catálogo", href: "#catalog" },
   { label: "Servicios", href: "#services" },
-  { label: "Análisis IA", href: "#ia-simulator" },
   { label: "Agendar", href: "#schedule" },
   { label: "Opiniones", href: "#testimonials" },
 ] as const;
@@ -23,20 +22,20 @@ export const METRICS = [
 export type Kit = {
   id: string;
   name: string;
-  cameras: number;
   resolution: string;
   features: string[];
   priceWithInstall: number;
   priceWithoutInstall: number | string;
   image: string;
+  priceLabel1: string; // ← Nueva propiedad para la etiqueta de la izquierda
+  priceLabel2: string; // ← Nueva propiedad para la etiqueta de la derecha
   popular?: boolean;
 };
 
 export const KITS: Kit[] = [
   {
     id: "kit-4-domo",
-    name: "Kit 4 Cámaras Genérico", // Nombre directo
-    cameras: 4,
+    name: "Kit de cámaras COMPLETO", // Nombre directo
     resolution: "HD Excelente Calidad", // Definición
     features: [
       "Aptas Interior/Exterior",
@@ -47,14 +46,15 @@ export const KITS: Kit[] = [
       "Metro adicional aparte"
     ],
     priceWithInstall: 340000, // Tu precio con instalación
-    priceWithoutInstall: "consultar", // Precio estimado base (o el que quieras poner para consultar)
+    priceWithoutInstall: 550000, // Precio estimado base (o el que quieras poner para consultar)
     image: "imagenes/kit4.jpg",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "x8 Cámaras, primera marca GRAN ANGULAR",
     popular: true,
   },
   {
     id: "kit-2-bullet",
     name: "Kit 4 Cámaras lente Gran Angular",
-    cameras: 4,
     resolution: "super hd",
     features: ["Aptas Interior/Exterior",
       "Primeras marcas: Hikvision, Dahua",
@@ -66,11 +66,12 @@ export const KITS: Kit[] = [
     priceWithInstall: 550000,
     priceWithoutInstall: "consultar",
     image: "imagenes/LenteAngular.png",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-8-mixto",
     name: "Cámara WiFi interior",
-    cameras: 1,
     resolution: "full hd",
     features: ["inalámbrica",
       "con sonido y movimiento",
@@ -82,11 +83,12 @@ export const KITS: Kit[] = [
     priceWithInstall: 125000,
     priceWithoutInstall: "consultar",
     image: "imagenes/WiFiInterior.jpeg",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-8-mixto",
     name: "Cámara WiFi exterior",
-    cameras: 1,
     resolution: "full hd",
     features: ["inalámbrica",
       "con sonido y movimiento",
@@ -98,11 +100,12 @@ export const KITS: Kit[] = [
     priceWithInstall: 175000,
     priceWithoutInstall: "consultar",
     image: "imagenes/WiFiExterior.jpeg",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-2-domo-pro",
     name: "Camáras Solares Wifi/4G",
-    cameras: 2,
     resolution: "2K Quad HD",
     features: ["Cámaras autónomas aptas exterior",
       "ideales para donde no hay electricidad",
@@ -113,36 +116,41 @@ export const KITS: Kit[] = [
     priceWithInstall: 260000,
     priceWithoutInstall: "consultar",
     image: "imagenes/Solares.jpeg",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-4-bullet-pro",
     name: "Kit Exterior Total",
-    cameras: 4,
     resolution: "2K Quad HD",
     features: ["Carbón anti-vándalo", "Disuasión activa", "App móvil 24/7", "Garantía 1 año"],
     priceWithInstall: 410000,
     priceWithoutInstall: "consultar",
     image: "imagenes/LenteAngular.png",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-6-mixto-max",
     name: "Kit Comercio Plus",
-    cameras: 6,
     resolution: "4K Ultra HD",
     features: ["Monitoreo multi-sala", "Grabación extendida", "Alertas push", "Garantía 2 años"],
     priceWithInstall: 580000,
     priceWithoutInstall: "consultar",
     image: "imagenes/LenteAngular.png",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
   {
     id: "kit-16-empresa",
     name: "Kit Corporativo X",
-    cameras: 16,
     resolution: "4K Profesional",
     features: ["NVR Industrial", "Respaldo en nube", "Análisis perimetral", "Garantía 3 años"],
     priceWithInstall: 1290000,
     priceWithoutInstall: "consultar",
     image: "imagenes/LenteAngular.png",
+    priceLabel1: "4 Cámaras", // ← Su etiqueta personalizada
+    priceLabel2: "8 Cámaras, primera marca GRAN ANGULAR",
   },
 ];
 
@@ -155,13 +163,6 @@ export type Service = {
 };
 
 export const SERVICES: Service[] = [
-  {
-    id: "instalacion-kits",
-    title: "Instalación de Kits",
-    description: "Instalación profesional de kits de cámaras de seguridad para hogares, comercios y empresas.",
-    icon: "Camera",
-    features: ["Configuración completa", "Cableado estructurado", "Pruebas en sitio"],
-  },
   {
     id: "cableado-estructurado",
     title: "Cableado Estructurado",

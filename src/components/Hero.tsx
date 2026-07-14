@@ -1,64 +1,86 @@
-import { ArrowRight, Cpu} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-export default function Hero() {
+interface HeroProps {
+  darkMode: boolean;
+}
+
+export default function Hero({ darkMode }: HeroProps) {
   return (
-    <section id="hero" className="relative pt-32 pb-20 overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-60" />
-      <div className="absolute inset-0 radial-amber" />
-      <div className="absolute top-20 -left-20 w-72 h-72 bg-amber/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute top-40 -right-20 w-96 h-96 bg-amber/5 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Añadimos pt-6 y lg:pt-12 para bajar el título y centrarlo visualmente con la foto */}
-          <div className="animate-fade-up pt-6 lg:pt-12">
-
-            <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] text-balance">
-              <span className="text-cool-white">Alert</span>
-              <span className="block text-gradient-amber">Seguridad</span>
+    // 1. SOLUCIÓN RESPONSIVE (Alto de pantalla adaptable): 'min-h-screen pt-16' evita que se asome el catálogo abajo en monitores grandes.
+    // 2. CAMBIO DE FONDO: Pasa de obsidian en modo oscuro a una transición de blanco/celeste muy suave en modo claro.
+    <section 
+      id="hero" 
+      className={`relative min-h-screen pt-16 flex items-center overflow-hidden transition-colors duration-500 ${
+        darkMode 
+          ? "bg-obsidian" 
+          : "bg-gradient-to-b from-slate-50 via-white to-blue-50/40"
+      }`}
+    >
+      {/* Contenedor central adaptable */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 md:py-20 w-full">
+        
+        {/* RESPONSIVE GRID: 1 columna en celulares ('grid-cols-1'), 2 columnas en compu ('md:grid-cols-2') */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          {/* TEXTO (Centrado en móviles, alineado a la izquierda en computadoras) */}
+          <div className="text-center md:text-left z-10">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none">
+              <span className={darkMode ? "text-cool-white" : "text-[#0D3B8E]"}>
+                Alert
+              </span>
+              <br />
+              <span className={darkMode ? "text-amber" : "text-blue-500"}>
+                Seguridad
+              </span>
             </h1>
 
-            <p className="mt-6 text-lg md:text-xl text-cool-white-60 leading-relaxed max-w-xl text-balance">
+            <p className={`mt-6 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0 text-balance transition-colors duration-500 ${
+              darkMode ? "text-cool-white-60" : "text-slate-600"
+            }`}>
               Cámaras y alarmas para todos, nos adaptamos a tu presupuesto.
-              <span className="block mt-2 text-cool-white font-medium">
+              <span className={`block mt-2 font-medium ${
+                darkMode ? "text-cool-white" : "text-slate-800"
+              }`}>
                 Todos nuestros servicios e instalaciones no cobran abono mensual.
               </span>
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
               <a
                 href="#services"
                 onClick={(e) => {
                   e.preventDefault();
                   document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-amber text-obsidian font-semibold hover:bg-amber-400 transition-all hover:shadow-[0_0_32px_rgba(255,184,0,0.5)]"
+                className={`group inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold transition-all duration-300 ${
+                  darkMode 
+                    ? "bg-amber text-obsidian hover:bg-amber-400 hover:shadow-[0_0_32px_rgba(255,184,0,0.5)]" 
+                    : "bg-[#0D3B8E] text-white hover:bg-[#0E44A7] hover:shadow-[0_0_32px_rgba(13,59,142,0.3)]"
+                }`}
               >
                 Ver servicios
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
-              <a
-                href="#ia-simulator"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector("#ia-simulator")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-amber/30 text-cool-white font-semibold hover:bg-amber/10 transition-all"
-              >
-                <Cpu className="w-4 h-4 text-amber" />
-                Analizar mi perímetro
-              </a>
             </div>
-
           </div>
 
-          <div className="relative animate-fade-up flex justify-center" style={{ animationDelay: "0.15s" }}>
-            <img 
-              src="imagenes/logo.png" 
-              alt="Cámara de Seguridad Alert" 
-              className="rounded-3xl border border-amber/20 max-w-md w-full object-cover aspect-[2/2] shadow-[0_0_50px_rgba(255,184,0,0.15)]"
-            />
+          {/* IMAGEN DEL LOGO (Adaptable según el modo actual) */}
+          <div className="relative animate-fade-up flex justify-center z-10" style={{ animationDelay: "0.15s" }}>
+            <div className={`relative max-w-md w-full rounded-3xl overflow-hidden border p-2 transition-all duration-500 ${
+              darkMode 
+                ? "border-amber/20 bg-tactical/50 shadow-[0_0_50px_rgba(255,184,0,0.15)]" 
+                : "border-blue-100 bg-white shadow-[0_20px_50px_rgba(37,99,235,0.1)]"
+            }`}>
+              <img 
+                // CAMBIO DINÁMICO DE IMAGEN:
+                // Si está en oscuro muestra tu logo original. Si está en claro, muestra logoClaro.jpeg
+                src={darkMode ? "imagenes/logoOscuro.png" : "imagenes/logoClaro.png"} 
+                alt="Cámara de Seguridad Alert" 
+                className="rounded-2xl w-full object-cover aspect-square"
+              />
+            </div>
           </div>
+
         </div>
       </div>
     </section>

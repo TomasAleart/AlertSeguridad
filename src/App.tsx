@@ -1,27 +1,28 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Catalog from "./components/Catalog";
 import Services from "./components/Services";
-import IASimulator from "./components/IASimulator";
 import ScheduleCTA from "./components/ScheduleCTA";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
+  const [darkMode, setDarkMode] = useState(true);
+  
+  const toggleTheme = () => setDarkMode(!darkMode);
   return (
-    <div className="min-h-screen bg-obsidian text-cool-white selection:bg-amber/30">
-      <Navbar />
+    <div className={`transition-colors duration-300 min-h-screen ${darkMode ? "bg-obsidian text-cool-white" : "bg-slate-50 text-slate-900"
+    }`}>
+      <Navbar darkMode={darkMode} toggleTheme={toggleTheme}/>
       <main>
-        <Hero />
-        <Catalog />
-        <Services />
-        <IASimulator />
-        <ScheduleCTA />
-        <Testimonials />
+        <Hero darkMode={darkMode}/>
+        <Catalog darkMode={darkMode}/>
+        <Services darkMode={darkMode}/>
+        <ScheduleCTA darkMode={darkMode}/>
+        <Testimonials darkMode={darkMode}/>
       </main>
-      <Footer />
+      <Footer darkMode={darkMode}/>
     </div>
   );
 }
-
-export default App;
