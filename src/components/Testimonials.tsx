@@ -134,14 +134,14 @@ export default function Testimonials({ darkMode }: ServicesProps) {
               <blockquote className={`font-display text-2xl md:text-4xl font-bold leading-snug max-w-4xl mx-auto text-balance transition-colors duration-300 ${
                 darkMode ? "text-cool-white" : "text-slate-900"
               }`}>
-                "Nosotros nos ocupamos de que las cámaras sean{" "}
+                Nosotros nos ocupamos de que las cámaras sean{" "}
                 <span className={darkMode ? "text-gradient-amber" : "text-[#0D3B8E]"}>
                   originales y de la mejor calidad
                 </span>{" "}
                 sin importar su apariencia exterior; porque las cámaras por fuera son todas iguales,{" "}
                 <span className={darkMode ? "text-amber" : "text-blue-600"}>
                   pero por dentro la cosa cambia.
-                </span>"
+                </span>
               </blockquote>
 
               {/* Badge inferior */}
